@@ -326,6 +326,8 @@ tract_analysis <- nyc_acs_analysis |>
     gym_density = gym_count / total_population * 1000,
     log_gym_density = log1p(gym_density)
   )
+
+saveRDS(tract_analysis, "tract_analysis.rds")
 ```
 
 Scatterplot
@@ -373,6 +375,8 @@ income_cor <- cor.test(
 
 income_cor
 ```
+
+Simple Linear Regression 
 ```{r}
 income_model <- lm(
   log_gym_density ~ median_household_income,

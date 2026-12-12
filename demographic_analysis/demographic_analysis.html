@@ -704,7 +704,9 @@ tract_analysis &lt;- nyc_acs_analysis |&gt;
     gym_count = replace_na(gym_count, 0L),
     gym_density = gym_count / total_population * 1000,
     log_gym_density = log1p(gym_density)
-  )</code></pre>
+  )
+
+saveRDS(tract_analysis, &quot;tract_analysis.rds&quot;)</code></pre>
 <p>Scatterplot</p>
 <pre class="r"><code>income_plot &lt;- ggplot(
   tract_analysis,
@@ -756,6 +758,7 @@ income_cor</code></pre>
 ## sample estimates:
 ##       rho 
 ## 0.2710115</code></pre>
+<p>Simple Linear Regression</p>
 <pre class="r"><code>income_model &lt;- lm(
   log_gym_density ~ median_household_income,
   data = income_data
