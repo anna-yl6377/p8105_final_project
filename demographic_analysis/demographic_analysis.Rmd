@@ -337,7 +337,9 @@ gym_model <- lm(
 )
 
 summary(gym_model)
+saveRDS(gym_model, "multiple_regression_model.rds")
 ```
+
 ```{r}
 # Calculate VIF manually
 predictors <- nyc_final_analysis |>
@@ -408,6 +410,25 @@ saveRDS(tract_analysis, "tract_analysis.rds")
 ```
 
 Scatterplot
+
+#Raw Gym Density
+```{r}
+ggplot(
+  tract_analysis,
+  aes(x = median_household_income, y = gym_density)
+) +
+  geom_point(alpha = 0.5, color = "#3B82A0") +
+  labs(
+    title = "Gym Density vs. Median Household Income",
+    x = "Median Household Income ($)",
+    y = "Gym Density (per 1,000 residents)"
+  ) +
+  theme_minimal() +
+  theme(
+    plot.title = element_text(size = 16, hjust = 0.5)
+  )
+```
+#Log Gym Density
 ```{r}
 income_plot <- ggplot(
   tract_analysis,
@@ -419,23 +440,15 @@ income_plot <- ggplot(
   geom_point(color = "#3977A8", alpha = 0.5) +
   theme_minimal() +
   labs(
-    title = "Gym Density vs. Median Household Income",
+    title = "Log Gym Density vs. Median Household Income",
     x = "Median Household Income ($)",
     y = "Log(1 + Gym Density)"
+  )+
+   theme(
+    plot.title = element_text(size = 16, hjust = 0.5)
   )
 
 income_plot
-```
-
-```{r}
-ggsave(
-  filename = "income_gym_density_scatterplot.png",
-  plot = income_plot,
-  width = 8,
-  height = 6,
-  dpi = 300,
-  bg = "white"
-)
 ```
 
 Spearson Correlation
@@ -452,6 +465,23 @@ income_cor <- cor.test(
 
 income_cor
 ```
+Pearson Correlation: Assessing Linear Associations
+```{r}
+income_pearson <- cor.test(
+  income_data$median_household_income,
+  income_data$log_gym_density,
+  method = "pearson"
+)
+
+income_pearson_results <- tibble(
+  Variable = "Median Household Income",
+  Pearson_r = unname(income_pearson$estimate),
+  p_value = income_pearson$p.value
+)
+
+income_pearson_results
+```
+
 
 Simple Linear Regression 
 ```{r}
@@ -463,3 +493,56 @@ income_model <- lm(
 summary(income_model)
 ```
 
+Regression Scatterplot with Fitted Line
+```{r}
+income_regression_plot <-
+  ggplot(
+    income_data,
+    aes(
+      x = median_household_income,
+      y = log_gym_density
+    )
+  ) +
+  geom_point(
+    color = "#3977A8",
+    alpha = 0.25,
+    size = 1.3
+  ) +
+  geom_smooth(
+    method = "lm",
+    se = TRUE,
+    color = "#D97757",
+    fill = "#D97757",
+    linewidth = 1.1,
+    alpha = 0.15
+  ) +
+  labs(
+    title = "Log Gym Density ",
+    subtitle = "Census Tract-Level Linear Regression",
+    x = "Median Household Income ($)",
+    y = "Log(1 + Gym Density)"
+  ) +
+  theme_minimal(base_size = 11) +
+  theme(
+    plot.title = element_text(
+      size = 14,
+      face = "bold",
+      hjust = 0.5
+    ),
+    plot.subtitle = element_text(
+      size = 10,
+      color = "grey40",
+      hjust = 0.5
+    ),
+    axis.title = element_text(size = 10),
+    axis.text = element_text(size = 9, color = "grey30"),
+    panel.grid.minor = element_blank(),
+    panel.grid.major = element_line(
+      color = "grey90",
+      linewidth = 0.3
+    ),
+    plot.margin = margin(12, 15, 12, 15)
+  )
+
+income_regression_plot
+```

@@ -406,7 +406,11 @@ geographic scale.</p>
   
 tract_analysis &lt;- readRDS(
   here::here(&quot;demographic_analysis&quot;, &quot;tract_analysis.rds&quot;)
-)</code></pre>
+)
+
+correlation_results &lt;- readRDS(here::here(&quot;demographic_analysis&quot;, &quot;correlation_results.rds&quot;))
+
+model &lt;- readRDS(here::here(&quot;demographic_analysis&quot;, &quot;multiple_regression_model.rds&quot;))</code></pre>
 <div id="nta-level-analysis" class="section level2">
 <h2>NTA-level Analysis</h2>
 <div id="exploring-bivariate-relationships" class="section level3">
@@ -472,16 +476,17 @@ ggplot(
   ) +
   theme(
     plot.title = element_text(face = &quot;bold&quot;, size = 20),
-    axis.title = element_text(size = 15),
+    axis.title = element_text(size = 17),
     axis.text = element_text(size = 11),
-    strip.text = element_text(face = &quot;bold&quot;, size = 10.5),
+    strip.text = element_text(face = &quot;bold&quot;, size = 13),
+    legend.position = &quot;none&quot;,
     panel.border = element_rect(
       color = &quot;grey70&quot;,
       fill = NA,
       linewidth = 0.8
     ),
     panel.spacing = unit(1.2, &quot;lines&quot;),
-    panel.grid.minor = element_blank()
+    panel.grid.minor = element_blank(),
   )</code></pre>
 <p><img src="demo_files/figure-html/nta-scatterplots-1.png" alt="" width="1152" />
 The scatterplots show that raw gym density is highly concentrated near
@@ -495,80 +500,139 @@ data. However, the observed trends appear relatively weak, and further
 correlation analysis is needed to assess the strength and direction of
 these relationships.</p>
 </div>
-<div id="spearman-correlation" class="section level3">
-<h3>3.3 Spearman Correlation</h3>
+<div id="spearman-correlation-explore-monotonic-associations"
+class="section level3">
+<h3>Spearman Correlation: Explore Monotonic Associations</h3>
 <p>To further investigate these patterns, we conducted Spearman’s rank
 correlation analysis to assess the strength and direction of the
 monotonic associations between log-transformed gym density and four
 socioeconomic indicators: poverty rate, high school attainment rate,
 bachelor’s attainment rate, and uninsured rate. This non-parametric
 method does not require the assumption of a linear relationship.</p>
-<pre class="r fold-hide"><code>nta_correlations &lt;- tibble(
-  variable = c(
-    &quot;Poverty Rate&quot;,
-    &quot;High School Attainment Rate&quot;,
-    &quot;Bachelor&#39;s Attainment Rate&quot;,
-    &quot;Uninsured Rate&quot;
-  ),
-  column = c(
-    &quot;poverty_rate&quot;,
-    &quot;high_school_rate&quot;,
-    &quot;bachelors_rate&quot;,
-    &quot;uninsured_rate&quot;
-  )
-) |&gt;
+<pre class="r fold-hide"><code>nta_correlations &lt;- correlation_results |&gt;
   mutate(
-    test = map(
-      column,
-      \(x) cor.test(
-        nyc_final_analysis[[x]],
-        nyc_final_analysis$log_gym_density,
-        method = &quot;spearman&quot;,
-        exact = FALSE
-      )
-    ),
-    rho = map_dbl(test, \(x) unname(x$estimate)),
-    p_value = map_dbl(test, \(x) x$p.value)
+    variable = recode(
+      variable,
+      poverty_rate = &quot;Poverty Rate&quot;,
+      high_school_rate = &quot;High School Attainment Rate&quot;,
+      bachelors_rate = &quot;Bachelor&#39;s Attainment Rate&quot;,
+      uninsured_rate = &quot;Uninsured Rate&quot;
+    )
   ) |&gt;
-  select(variable, rho, p_value)
+  select(
+    variable,
+    n,
+    rho,
+    p_value,
+    adjusted_p,
+    significance
+  )
 
+# Display correlation table
 knitr::kable(
   nta_correlations,
   digits = 4,
-  align = c(&quot;l&quot;, &quot;c&quot;, &quot;c&quot;),
-  table.attr = &#39;style=&quot;width:100%;&quot;&#39;
+  align = c(&quot;l&quot;, &quot;c&quot;, &quot;c&quot;, &quot;c&quot;, &quot;c&quot;, &quot;c&quot;),
+  col.names = c(
+    &quot;Variable&quot;,
+    &quot;N&quot;,
+    &quot;Spearman&#39;s rho&quot;,
+    &quot;P-value&quot;,
+    &quot;Adjusted P-value&quot;,
+    &quot;Significance&quot;
+  ),
+  table.attr = &#39;style=&quot;width:100%; font-size:85%;&quot;&#39;
 )</code></pre>
 <table>
+<colgroup>
+<col width="31%" />
+<col width="5%" />
+<col width="17%" />
+<col width="10%" />
+<col width="20%" />
+<col width="15%" />
+</colgroup>
 <thead>
 <tr class="header">
-<th align="left">variable</th>
-<th align="center">rho</th>
-<th align="center">p_value</th>
+<th align="left">Variable</th>
+<th align="center">N</th>
+<th align="center">Spearman’s rho</th>
+<th align="center">P-value</th>
+<th align="center">Adjusted P-value</th>
+<th align="center">Significance</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td align="left">Poverty Rate</td>
-<td align="center">-0.2630</td>
-<td align="center">1e-04</td>
+<td align="left">Bachelor’s Attainment Rate</td>
+<td align="center">214</td>
+<td align="center">0.5260</td>
+<td align="center">0e+00</td>
+<td align="center">0e+00</td>
+<td align="center">Significant</td>
 </tr>
 <tr class="even">
 <td align="left">High School Attainment Rate</td>
+<td align="center">214</td>
 <td align="center">0.4008</td>
 <td align="center">0e+00</td>
+<td align="center">0e+00</td>
+<td align="center">Significant</td>
 </tr>
 <tr class="odd">
-<td align="left">Bachelor’s Attainment Rate</td>
-<td align="center">0.5260</td>
-<td align="center">0e+00</td>
+<td align="left">Poverty Rate</td>
+<td align="center">214</td>
+<td align="center">-0.2630</td>
+<td align="center">1e-04</td>
+<td align="center">1e-04</td>
+<td align="center">Significant</td>
 </tr>
 <tr class="even">
 <td align="left">Uninsured Rate</td>
+<td align="center">214</td>
 <td align="center">-0.2477</td>
 <td align="center">3e-04</td>
+<td align="center">3e-04</td>
+<td align="center">Significant</td>
 </tr>
 </tbody>
 </table>
+<pre class="r"><code>ggplot(
+  correlation_results,
+  aes(
+    x = reorder(variable, rho),
+    y = rho
+  )
+) +
+  geom_col(fill = &quot;steelblue&quot;, width = 0.65) +
+  geom_hline(
+    yintercept = 0,
+    linetype = &quot;dashed&quot;,
+    color = &quot;gray40&quot;
+  ) +
+  coord_flip() +
+  theme_minimal(base_size = 13) +
+  labs(
+    title = &quot;Association Between Gym Density and Socioeconomic Factors&quot;,
+    subtitle = &quot;Spearman rank correlation at the NTA level&quot;,
+    x = NULL,
+    y = &quot;Spearman Correlation (rho)&quot;
+  )+
+  theme(
+  plot.title = element_text(
+    face = &quot;bold&quot;,
+    size = 13,
+    hjust = 0.5,
+    margin = margin(b = 10)
+  ),
+  plot.subtitle = element_text(
+    size = 10,
+    hjust = 0.5
+  ),
+  axis.title = element_text(size = 11),
+  plot.margin = margin(t = 15, r = 10, b = 10, l = 10)
+)</code></pre>
+<p><img src="demo_files/figure-html/unnamed-chunk-1-1.png" alt="" width="672" /></p>
 <p>The Spearman correlation analysis reveals different patterns of
 association between gym density and neighborhood socioeconomic
 characteristics across NYC NTAs. Bachelor’s degree attainment rate shows
@@ -576,15 +640,20 @@ the strongest positive association with log-transformed gym density
 0.526, followed by high school attainment rate 0.4008. In contrast,
 poverty rate -0.263 and uninsured rate -0.2477 show negative
 associations.</p>
-<p>All four associations are statistically significant (all <span
-class="math inline">\(p &lt; 0.001\)</span>). Overall, neighborhoods
-with higher educational attainment tend to have higher gym density,
-while neighborhoods with higher poverty and uninsured rates tend to have
-lower gym density. However, these correlations do not establish causal
-relationships.</p>
+<p>All four associations are statistically significant (all p &lt;
+0.001). Overall, neighborhoods with higher educational attainment tend
+to have higher gym density, while neighborhoods with higher poverty and
+uninsured rates tend to have lower gym density. However, these
+correlations do not establish causal relationships.</p>
 </div>
-<div id="correlation-heatmap" class="section level3">
-<h3>3.4 Correlation Heatmap</h3>
+<div
+id="correlation-between-gym-density-and-neighborhood-characteristics"
+class="section level3">
+<h3>Correlation Between Gym Density and Neighborhood
+Characteristics</h3>
+<p>To further compare these relationships, we used a correlation heatmap
+to visualize the strength and direction of associations between gym
+density and the four socioeconomic indicators.</p>
 <pre class="r fold-hide"><code>corr_data &lt;- nyc_final_analysis |&gt;
   select(
     gym_density,
@@ -621,39 +690,50 @@ ggplot(corr_long, aes(x = var1, y = var2, fill = rho)) +
   coord_fixed() +
   labs(
     title = &quot;Correlation Heatmap of Gym Density and Socioeconomic Factors&quot;,
-    subtitle = &quot;Spearman rank correlation at the Census Tract level&quot;,
+    subtitle = &quot;Spearman rank correlation at the NTA level&quot;,
     x = NULL,
     y = NULL
   ) +
   theme_minimal() +
   theme(
+    plot.title = element_text(
+      face =&quot;bold&quot;,
+      size = 12,
+      hjust = 0.5,
+      margin = margin(b = 10)
+      ),
+    plot.margin = margin(t = 15, r = 10, b = 10, l = 10),
     axis.text.x = element_text(angle = 35, hjust = 1),
-    panel.grid = element_blank()
+    panel.grid = element_blank(),
+    legend.text = element_text(size = 10)
   )</code></pre>
 <p><img src="demo_files/figure-html/nta-heatmap-1.png" alt="" width="672" /></p>
+<p>The Spearman’s rank correlation analysis shows that gym density is
+positively associated with high school attainment (r = 0.53) and
+bachelor’s degree attainment (r = 0.40), while negatively associated
+with poverty rate (r = -0.26) and uninsured rate (r = -0.25).
+Additionally, the relatively strong correlations among predictors,
+particularly between poverty and high school attainment (r = -0.73) and
+between high school and bachelor’s degree attainment (r = 0.73), suggest
+potential multicollinearity. These relationships warrant further
+investigation using VIF in the subsequent regression analysis.</p>
 </div>
 <div id="multiple-linear-regression" class="section level3">
-<h3>3.5 Multiple Linear Regression</h3>
-<pre class="r fold-hide"><code>gym_model &lt;- lm(
-  log_gym_density ~ poverty_rate +
-    high_school_rate +
-    bachelors_rate +
-    uninsured_rate,
-  data = nyc_final_analysis
-)
-
-regression_table &lt;- as.data.frame(
-  summary(gym_model)$coefficients
+<h3>Multiple Linear Regression</h3>
+<p>Having explored the pairwise correlations between gym density and
+neighborhood characteristics, we next use multiple linear regression to
+examine their joint associations with gym density while accounting for
+the other predictors.</p>
+<pre class="r fold-hide"><code>regression_table &lt;- as.data.frame(
+  summary(model)$coefficients
 ) |&gt;
   rownames_to_column(&quot;Variable&quot;)
 
 knitr::kable(
   regression_table,
-  digits = 4,
-  caption = &quot;Multiple Linear Regression Results&quot;
+  digits = 4
 )</code></pre>
 <table>
-<caption>Multiple Linear Regression Results</caption>
 <thead>
 <tr class="header">
 <th align="left">Variable</th>
@@ -701,7 +781,12 @@ knitr::kable(
 </tr>
 </tbody>
 </table>
-<pre class="r fold-hide"><code>model_summary &lt;- summary(gym_model)
+<p>The multiple linear regression results show that high school
+attainment rate is the only statistically significant predictor of gym
+density (β = 0.0121, p = 0.0275), after adjusting for other variables.
+Poverty rate (p = 0.8423), bachelor’s attainment rate (p = 0.3823), and
+uninsured rate (p = 0.3904) are not statistically significant.</p>
+<pre class="r fold-hide"><code>model_summary &lt;- summary(model)
 
 model_fit &lt;- tibble(
   R_squared = model_summary$r.squared,
@@ -718,10 +803,9 @@ model_fit &lt;- tibble(
 knitr::kable(
   model_fit,
   digits = 4,
-  caption = &quot;Model Fit Statistics&quot;
+  table.attr = &#39;style=&quot;width:100%;&quot;&#39;
 )</code></pre>
 <table>
-<caption>Model Fit Statistics</caption>
 <thead>
 <tr class="header">
 <th align="right">R_squared</th>
@@ -739,9 +823,22 @@ knitr::kable(
 </tr>
 </tbody>
 </table>
+<p>The multiple linear regression model explains approximately 3.97% of
+the variation in log gym density, with an adjusted R-squared of 0.0214.
+The overall F-test yields an F-statistic of 2.1626 and a p-value of
+0.0744. Since the p-value exceeds the 0.05 significance level, the model
+is not statistically significant overall. This suggests that the four
+socioeconomic variables, considered jointly, do not provide sufficient
+evidence of a linear association with gym density in this model.</p>
 </div>
 <div id="multicollinearity-assessment" class="section level3">
-<h3>3.6 Multicollinearity Assessment</h3>
+<h3>Multicollinearity Assessment</h3>
+<p>After fitting the multiple linear regression model, Variance
+Inflation Factors (VIFs) were examined to assess potential
+multicollinearity among the four socioeconomic predictors. High
+multicollinearity can inflate the standard errors of regression
+coefficients, making their individual effects difficult to estimate
+reliably.</p>
 <pre class="r fold-hide"><code>predictors &lt;- nyc_final_analysis |&gt;
   select(
     poverty_rate,
@@ -771,10 +868,9 @@ vif_table &lt;- tibble(
 knitr::kable(
   vif_table,
   digits = 3,
-  caption = &quot;Variance Inflation Factors&quot;
+  table.attr = &#39;style=&quot;width:100%;&quot;&#39;
 )</code></pre>
 <table>
-<caption>Variance Inflation Factors</caption>
 <thead>
 <tr class="header">
 <th align="left">Variable</th>
@@ -800,81 +896,79 @@ knitr::kable(
 </tr>
 </tbody>
 </table>
-<p>Variance inflation factors (VIFs) ranged from 1.31 to 3.60,
-indicating no substantial multicollinearity among the four socioeconomic
-predictors. Therefore, all four predictors were retained in the multiple
-linear regression model.</p>
+<p>The VIF values ranged from 1.31 to 3.6. All values were below the
+commonly used threshold of 5, suggesting no substantial
+multicollinearity among the predictors. Therefore, all four
+socioeconomic variables were retained in the subsequent multiple linear
+regression model.</p>
 <hr />
 </div>
 </div>
 <div id="census-tract-level-analysis" class="section level2">
-<h2>4. Census Tract-level Analysis</h2>
-<div id="income-and-gym-density" class="section level3">
-<h3>4.1 Income and Gym Density</h3>
-<pre class="r fold-hide"><code># Select tracts with available income data
-income_data &lt;- tract_analysis |&gt;
-  filter(!is.na(median_household_income))
-
-# Summary table
-knitr::kable(
-  tibble(
-    Number_of_Tracts = nrow(tract_analysis),
-    Tracts_with_Income_Data = nrow(income_data),
-    Missing_Income = sum(is.na(tract_analysis$median_household_income)),
-    Total_Gyms = sum(tract_analysis$gym_count)
-  ),
-  caption = &quot;Summary of Census Tract-level Analysis&quot;
-)</code></pre>
-<table>
-<caption>Summary of Census Tract-level Analysis</caption>
-<thead>
-<tr class="header">
-<th align="right">Number_of_Tracts</th>
-<th align="right">Tracts_with_Income_Data</th>
-<th align="right">Missing_Income</th>
-<th align="right">Total_Gyms</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td align="right">2243</td>
-<td align="right">2199</td>
-<td align="right">44</td>
-<td align="right">849</td>
-</tr>
-</tbody>
-</table>
-</div>
-<div id="income-scatterplot" class="section level3">
-<h3>4.2 Income Scatterplot</h3>
-<pre class="r fold-hide"><code>income_plot &lt;- ggplot(
-  income_data,
-  aes(
-    x = median_household_income,
-    y = log_gym_density
-  )
+<h2>Census Tract-level Analysis</h2>
+<p>Since median household income was retained at the Census Tract level,
+its relationship with gym density was examined separately using Census
+Tract-level data.</p>
+<div id="bivariate-analysis-of-income-and-gym-density"
+class="section level3">
+<h3>Bivariate Analysis of Income and Gym Density</h3>
+<pre class="r fold-hide"><code>income_raw_density_plot &lt;-
+  ggplot(
+  tract_analysis,
+  aes(x = median_household_income, y = gym_density)
 ) +
-  geom_point(color = &quot;#3977A8&quot;, alpha = 0.5) +
-  geom_smooth(
-    method = &quot;lm&quot;,
-    se = TRUE,
-    color = &quot;#C45A45&quot;
-  ) +
-  theme_minimal() +
+  geom_point(alpha = 0.5, color = &quot;#3B82A0&quot;) +
   labs(
     title = &quot;Gym Density vs. Median Household Income&quot;,
     x = &quot;Median Household Income ($)&quot;,
-    y = &quot;Log(1 + Gym Density)&quot;
+    y = &quot;Gym Density (per 1,000 residents)&quot;
+  ) +
+  theme_minimal() +
+  theme(
+    plot.title = element_text(face = &quot;bold&quot;,size = 16, hjust = 0.5)
   )
 
-income_plot</code></pre>
+income_log_density_plot &lt;-
+  ggplot(
+    tract_analysis,
+    aes(
+      x = median_household_income,
+      y = log_gym_density
+    )
+  ) +
+  geom_point(color = &quot;#3977A8&quot;, alpha = 0.5) +
+  theme_minimal() +
+  labs(
+    title = &quot;Log Gym Density vs. Median Household Income&quot;,
+    x = &quot;Median Household Income ($)&quot;,
+    y = &quot;Log(1 + Gym Density)&quot;
+  ) +
+  theme(
+    plot.title = element_text(
+      face = &quot;bold&quot;,
+      size = 16,
+      hjust = 0.5
+    )
+  )
+
+income_raw_density_plot</code></pre>
 <p><img src="demo_files/figure-html/income-scatterplot-1.png" alt="" width="768" /></p>
+<pre class="r fold-hide"><code>income_log_density_plot</code></pre>
+<p><img src="demo_files/figure-html/income-scatterplot-2.png" alt="" width="768" /></p>
+<p>Compared with raw gym density, the log-transformed measure provides a
+clearer representation of the overall relationship between median
+household income and gym density by reducing the influence of extreme
+values. Therefore, log-transformed gym density was retained for further
+analysis.</p>
 </div>
-<div id="spearman-correlation-1" class="section level3">
-<h3>4.3 Spearman Correlation</h3>
+<div id="spearman-correlation-exploring-monotonic-associations"
+class="section level3">
+<h3>Spearman Correlation: Exploring Monotonic Associations</h3>
+<p>Measures the direction and strength of the monotonic association
+between median household income and log-transformed gym density.</p>
 <pre class="r fold-hide"><code>income_cor &lt;- cor.test(
-  income_data$median_household_income,
-  income_data$log_gym_density,
+  tract_analysis[[&quot;median_household_income&quot;]],
+  tract_analysis[[&quot;log_gym_density&quot;]],
   method = &quot;spearman&quot;,
   exact = FALSE
 )
@@ -886,11 +980,10 @@ income_cor_table &lt;- tibble(
 
 knitr::kable(
   income_cor_table,
-  digits = 4,
-  caption = &quot;Spearman Correlation between Income and Gym Density&quot;
+  digits = 6,
+  table.attr = &#39;style=&quot;width:100%;&quot;&#39;
 )</code></pre>
 <table>
-<caption>Spearman Correlation between Income and Gym Density</caption>
 <thead>
 <tr class="header">
 <th align="right">Spearman_rho</th>
@@ -899,17 +992,79 @@ knitr::kable(
 </thead>
 <tbody>
 <tr class="odd">
-<td align="right">0.271</td>
+<td align="right">0.271011</td>
 <td align="right">0</td>
 </tr>
 </tbody>
 </table>
+<p>The Spearman correlation analysis revealed a positive association
+between median household income and log-transformed gym density across
+NYC census tracts (ρ = 0.271, p &lt; 0.001). This suggests that census
+tracts with higher median household income tend to have higher gym
+density. However, the relatively modest correlation indicates that
+income alone does not fully explain the variation in gym density.</p>
 </div>
-<div id="simple-linear-regression" class="section level3">
-<h3>4.4 Simple Linear Regression</h3>
+<div id="pearson-correlation-assessing-linear-associations"
+class="section level3">
+<h3>Pearson Correlation: Assessing Linear Associations</h3>
+<p>The positive association observed in the Spearman correlation
+analysis motivated further examination using Pearson correlation to
+assess the strength of the linear relationship between median household
+income and log-transformed gym density.</p>
+<pre class="r"><code>income_pearson &lt;- cor.test(
+  tract_analysis[[&quot;median_household_income&quot;]],
+  tract_analysis[[&quot;log_gym_density&quot;]],
+  method = &quot;pearson&quot;
+)
+
+income_pearson_results &lt;- tibble(
+  Variable = &quot;Median Household Income&quot;,
+  Pearson_r = unname(income_pearson$estimate),
+  p_value = income_pearson$p.value
+)
+
+knitr::kable(
+  income_pearson_results,
+  digits = 6,
+  table.attr = &#39;style=&quot;width:100%;&quot;&#39;
+)</code></pre>
+<table>
+<thead>
+<tr class="header">
+<th align="left">Variable</th>
+<th align="right">Pearson_r</th>
+<th align="right">p_value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Median Household Income</td>
+<td align="right">0.307171</td>
+<td align="right">0</td>
+</tr>
+</tbody>
+</table>
+<p>Pearson correlation analysis also revealed a positive linear
+association between median household income and log-transformed gym
+density across NYC census tracts (r = 0.307, 95% CI: 0.269–0.345, p &lt;
+0.001). The Pearson correlation was slightly stronger than the Spearman
+correlation (r = 0.307 vs. ρ = 0.271), suggesting that the positive
+association is also reflected in a linear relationship. The consistency
+between the two measures provides additional evidence of a positive
+association between income and gym density.</p>
+</div>
+<div
+id="modeling-the-incomegym-density-relationship-simple-linear-regression"
+class="section level3">
+<h3>Modeling the Income–Gym Density Relationship: Simple Linear
+Regression</h3>
+<p>To further examine the linear relationship between median household
+income and gym density, a simple linear regression model was fitted
+using log-transformed gym density as the outcome and median household
+income as the predictor.</p>
 <pre class="r fold-hide"><code>income_model &lt;- lm(
   log_gym_density ~ median_household_income,
-  data = income_data
+  data = tract_analysis
 )
 
 income_regression_table &lt;- as.data.frame(
@@ -920,10 +1075,9 @@ income_regression_table &lt;- as.data.frame(
 knitr::kable(
   income_regression_table,
   digits = 6,
-  caption = &quot;Simple Linear Regression Results&quot;
+  table.attr = &#39;style=&quot;width:100%;&quot;&#39;
 )</code></pre>
 <table>
-<caption>Simple Linear Regression Results</caption>
 <colgroup>
 <col width="32%" />
 <col width="13%" />
@@ -957,16 +1111,25 @@ knitr::kable(
 </tr>
 </tbody>
 </table>
-<pre class="r fold-hide"><code>knitr::kable(
+<p>The simple linear regression analysis identified a statistically
+significant positive association between median household income and
+log-transformed gym density (β = 1.37e-06, p &lt; 0.001). This indicates
+that census tracts with higher median household income tend to have
+higher predicted gym density. These findings are consistent with the
+positive associations observed in both Pearson and Spearman correlation
+analyses.</p>
+<p>The R-squared and adjusted R-squared values summarize how much
+variation in log-transformed gym density is explained by median
+household income.</p>
+<pre class="r"><code>knitr::kable(
   tibble(
     R_squared = summary(income_model)$r.squared,
     Adjusted_R_squared = summary(income_model)$adj.r.squared
   ),
   digits = 4,
-  caption = &quot;Income Model Fit&quot;
+  table.attr = &#39;style=&quot;width:100%;&quot;&#39;
 )</code></pre>
 <table>
-<caption>Income Model Fit</caption>
 <thead>
 <tr class="header">
 <th align="right">R_squared</th>
@@ -980,32 +1143,62 @@ knitr::kable(
 </tr>
 </tbody>
 </table>
-<p>A simple linear regression analysis showed a statistically
-significant positive association between median household income and
-log-transformed gym density (β = 1.372 × 10⁻⁶, p &lt; 0.001). For every
-$10,000 increase in median household income, the predicted
-log-transformed gym density increased by approximately 0.0137 units. The
-model explained approximately 9.44% of the variation in log-transformed
-gym density (R² = 0.0944). These findings suggest that higher-income
-Census Tracts tended to have greater gym availability per 1,000
-residents, although income alone explained only a modest proportion of
-the variation.</p>
-<hr />
 </div>
+<div id="regression-scatterplot-with-fitted-line"
+class="section level3">
+<h3>Regression Scatterplot with Fitted Line</h3>
+<pre class="r"><code>income_regression_plot &lt;-
+  ggplot(
+     tract_analysis,
+    aes(
+      x = median_household_income,
+      y = log_gym_density
+    )
+  ) +
+  geom_point(
+    color = &quot;#3977A8&quot;,
+    alpha = 0.25,
+    size = 1.3
+  ) +
+  geom_smooth(
+    method = &quot;lm&quot;,
+    se = TRUE,
+    color = &quot;#D97757&quot;,
+    fill = &quot;#D97757&quot;,
+    linewidth = 1.1,
+    alpha = 0.15
+  ) +
+  labs(
+    title = &quot;Log Gym Density vs. Median Income&quot;,
+    subtitle = &quot;Census Tract-Level Linear Regression&quot;,
+    x = &quot;Median Household Income ($)&quot;,
+    y = &quot;Log(1 + Gym Density)&quot;
+  ) +
+  theme_minimal(base_size = 11) +
+  theme(
+    plot.title = element_text(
+      size = 14,
+      face = &quot;bold&quot;,
+      hjust = 0.5
+    ),
+    plot.subtitle = element_text(
+      size = 10,
+      color = &quot;grey40&quot;,
+      hjust = 0.5
+    ),
+    axis.title = element_text(size = 10),
+    axis.text = element_text(size = 9, color = &quot;grey30&quot;),
+    panel.grid.minor = element_blank(),
+    panel.grid.major = element_line(
+      color = &quot;grey90&quot;,
+      linewidth = 0.3
+    ),
+    plot.margin = margin(12, 15, 12, 15)
+  )
+
+income_regression_plot</code></pre>
+<p><img src="demo_files/figure-html/unnamed-chunk-4-1.png" alt="" width="672" /></p>
 </div>
-<div id="key-findings" class="section level2">
-<h2>5. Key Findings</h2>
-<ul>
-<li>At the NTA level, high school attainment rate was positively
-associated with gym density in the multiple regression model.</li>
-<li>At the Census Tract level, median household income showed a positive
-association with gym density.</li>
-<li>Both regression models had relatively low explanatory power,
-suggesting that other neighborhood characteristics may also be related
-to gym distribution.</li>
-<li>These findings represent associations rather than causal
-relationships.</li>
-</ul>
 </div>
 
 
