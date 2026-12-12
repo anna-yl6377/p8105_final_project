@@ -1,9 +1,151 @@
 ---
-title: "Beyond the Gym: Exploring Socioeconomic Inequality and Health Equity in New York City"
+title: ""
 output: 
   html_document:
     toc: false
 ---
+<style>
+
+/* Overall background */
+body {
+background-color: #F6F4EE;
+font-family: Arial, sans-serif;
+color: #193B35;
+}
+
+.main-container {
+max-width: 1200px !important;
+width: 92% !important;
+margin: 0 auto !important;
+padding: 0 !important;
+box-sizing: border-box;
+}
+
+/* Hero section */
+.hero {
+background-color: #F6F4EE;
+width: 100%;
+padding: 25px 0 35px 0;
+box-sizing: border-box;
+text-align: left;
+}
+
+/* Main title */
+.main-title {
+font-family: 'Bebas Neue', 'Arial Narrow', sans-serif;
+font-size: clamp(48px, 9.5vw, 112px);
+font-weight: 900;
+line-height: 1;
+letter-spacing: 1px;
+color: #172D43;
+-webkit-text-stroke: 1.2px #D6B6A3;
+text-shadow: 3px 3px 0px #C58F79;
+white-space: nowrap;
+margin: 0 0 5px 0;
+}
+
+/* Subtitle */
+.subtitle {
+font-family: Georgia, 'Times New Roman', serif;
+font-size: clamp(20px, 4.2vw, 46px);
+font-weight: bold;
+color: #111111;
+line-height: 1.15;
+margin: 0 0 8px 0;
+}
+
+/* Description */
+.description {
+font-family: Arial, sans-serif;
+font-size: clamp(13px, 2.5vw, 27px);
+font-weight: 500;
+color: #222222;
+letter-spacing: 0.2px;
+line-height: 1.2;
+margin: 0;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+.hero {
+padding: 25px 20px 30px 20px;
+}
+
+.main-title {
+white-space: normal;
+font-size: 13vw;
+}
+}
+
+
+.story-cards {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 16px;
+margin: 35px 0 50px 0;
+}
+
+.story-card {
+display: flex;
+flex-direction: column;
+justify-content: center;
+background-color: #E8E3D8;
+color: #193B35;
+padding: 25px 22px;
+text-decoration: none !important;
+border-radius: 5px;
+transition: all 0.25s ease;
+border-left: 5px solid #C58F79;
+min-height: 150px;
+}
+
+.story-card:hover {
+background-color: #DCD5C8;
+transform: translateX(6px);
+color: #193B35;
+}
+
+.story-name {
+font-size: 20px;
+font-weight: 700;
+margin-bottom: 8px;
+letter-spacing: 0.3px;
+color: #193B35;
+}
+
+.story-question {
+font-size: 14px;
+font-weight: 400;
+color: #444444;
+line-height: 1.5;
+}
+
+@media (max-width: 768px) {
+.story-cards {
+grid-template-columns: 1fr;
+}
+}
+
+</style>
+
+<!-- Google font -->
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+
+<div class="hero">
+
+<div class="main-title">
+BEYOND THE GYM
+</div>
+
+<div class="subtitle">
+Who has access to a healthier life?
+</div>
+
+<div class="description">
+EXPLORE FITNESS ACCESS AND HEALTH EQUITY ACROSS NYC
+</div>
+
+</div>
 
 <img src="images/what-is-fitness-exercise-health-benefits-alt-1440x810.webp" style="width:100%; border-radius: 10px; margin-bottom: 20px;">
 <br>
@@ -11,16 +153,30 @@ output:
 New York City has almost 900 gyms—but just because one shows up on the map doesn't mean it fits your life. Where it is, what it costs, when it's open, and who it's actually designed for all make a difference in whether people can stick with staying active. And those things look different from one neighborhood to the next.  
 
 
-This project looks *beyond the gym* to ask a bigger question: How well do fitness resources actually line up with the people and health needs of each community? We start with a [citywide overview](gym.html) of where facilities and gym chains are located, then explore how demographic and socioeconomic factors relate to gym density across NYC neighborhoods [What Shapes Gym Density](demo.html), before diving into three community-focused stories:
+This project looks *beyond the gym* to ask a bigger question: How well do fitness resources actually line up with the people and health needs of each community? We start with a <a href="gym.html" style="font-size: 1.3em; font-weight: bold;">Citywide Overview</a> of where facilities and gym chains are located, then explore how demographic and socioeconomic factors relate to gym density across NYC neighborhoods <a href="demo.html" style="font-size: 1.3em; font-weight: bold;">What Shapes Gym Density</a>, before diving into three community-focused stories:
 
-- **[CUIMC Student Gym Guide](cumc_guide.html):** which gyms fit a student's commute, schedule, and budget from 50 Haven  
+<div class="story-cards">
 
-- **[Staying Steady at 65+](falls.html):** whether neighborhoods with more fall hospitalizations among older adults have fewer places to build strength and balance  
+<a href="cumc_guide.html" class="story-card">
+<div class="story-name">01. CUIMC Student Gym Guide</div>
+<div class="story-question">Which gyms fit a student's commute, schedule, and budget from 50 Haven</div>
+</a>
 
-- **[Diabetes & Gym Access](diabetes.html):** how access to gyms and recreation centers compares across communities with different diabetes rates  
+<a href="falls.html" class="story-card">
+<div class="story-name">02. Staying Steady at 65+</div>
+<div class="story-question">Whether neighborhoods with more fall hospitalizations among older adults have fewer places to build strength and balance</div>
+</a>
+
+<a href="diabetes.html" class="story-card">
+<div class="story-name">03. Diabetes & Gym Access</div>
+<div class="story-question">How access to gyms and recreation centers compares across communities with different diabetes rates</div>
+</a>
+
+</div>
+
+Click on the highlighted links or story cards above to jump to the topics that interest you. Explore the **Deep Dives** menu for a closer look at each community story, or read the full [Report](report.html) for a more comprehensive account of our methods and findings.
 
 
-Explore each story from the **Deep Dives** menu, or read the full [Report](report.html) for our methods and findings.  
 <br>
 <br>  
 
