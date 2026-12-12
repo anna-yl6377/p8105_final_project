@@ -821,6 +821,7 @@ The histogram provides an overview of fitness facility density across NYC neighb
 
 Overall, this suggests an uneven distribution of fitness facilities relative to population across NYC neighborhoods. While some neighborhoods have relatively high facility availability, many others have considerably fewer facilities per capita.
 
+<hr>
 #### CUMC Student Gym Guide  
 
 **Saturday evening example**
