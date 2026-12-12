@@ -6,7 +6,6 @@ output:
     toc: TRUE
     toc_float: TRUE
     self_contained: FALSE
-
 ---
 
 ```{r setup, include=FALSE}
@@ -28,7 +27,7 @@ Staying active in NYC sounds simple enough. But finding the right place to work 
 
 Where are fitness facilities located? Which gym chains are available across the city? And does my neighborhood offer enough options to stay active?
 
-Turns out, getting fit starts with knowing your neighborhood — and a little geography.
+Turns out, **getting fit starts with knowing your neighborhood** — and a little geography.
 
 ```{r load-data}
 gym_clean = readRDS("descriptive_gym_analysis/gym_clean.rds")
@@ -148,11 +147,11 @@ map_plot+
 
 If I'm looking for a place to work out in NYC, where should I go?
 
-The map shows that fitness facilities are mostly concentrated in central and southern Manhattan, as well as parts of Brooklyn near Manhattan. Western Queens also has some clusters, although they are less prominent. Meanwhile, facilities in the rest of Queens, the Bronx, and Staten Island are more spread out.
+The map shows that fitness facilities are mostly concentrated in **central and southern Manhattan**, as well as parts of Brooklyn near Manhattan. Western Queens also has some clusters, although they are less prominent. Meanwhile, facilities in the rest of Queens, the Bronx, and Staten Island are more spread out.
 
-Interestingly, Brooklyn has the largest number of fitness facilities (312), followed by Manhattan (268), Queens (184), Staten Island (73), and the Bronx (31).
+Interestingly, **Brooklyn has the largest number of fitness facilities (312)**, followed by Manhattan (268), Queens (184), Staten Island (73), and the Bronx (31).
 
-But here's something interesting: although Brooklyn has more facilities overall, Manhattan appears much more spatially concentrated, with many gyms packed into a relatively small area.
+**But here's something interesting**: although Brooklyn has more facilities overall, Manhattan appears much more spatially concentrated, with many gyms packed into a relatively small area.
 
 ## Which Gym Chain Should I Go To?
 
@@ -248,9 +247,9 @@ ggplot(
 
 Okay, so what if I want to join a gym chain instead?
 
-I selected the eight gym chains with the largest number of locations across NYC. All eight have locations in Manhattan and Brooklyn, but only three (Planet Fitness, Blink Fitness, and Retro Fitness) have locations in the Bronx.
+I selected the eight gym chains with the largest number of locations across NYC. **All eight have locations in Manhattan and Brooklyn**, but only three (Planet Fitness, Blink Fitness, and Retro Fitness) have locations in the Bronx.
 
-Equinox has the most locations in Manhattan (15), while Planet Fitness leads in Brooklyn (13).
+**Equinox has the most locations in Manhattan (15)**, while Planet Fitness leads in Brooklyn (13).
 
 ```{r chain-interactive-map,echo=TRUE}
 gym_pin_colors <- c(
@@ -301,9 +300,12 @@ gym_map |>
   )
 ```
 
-But not all gym chains are distributed equally across the city. Planet Fitness and Blink Fitness have relatively widespread locations across multiple boroughs, while Orangetheory and Crunch show patterns similar to the overall distribution of fitness facilities.
+But not all gym chains are distributed equally across the city.
 
-Equinox, Barry's, and New York Sports Clubs are primarily concentrated in Manhattan. Retro Fitness, on the other hand, has most of its locations outside Manhattan, particularly in Queens.
+- **Planet Fitness and Blink Fitness** have relatively widespread locations across multiple boroughs.
+- **Orangetheory and Crunch** show patterns similar to the overall distribution of fitness facilities.
+- **Equinox, Barry's, and New York Sports Clubs** are primarily concentrated in Manhattan.
+- **Retro Fitness**, on the other hand, has most of its locations outside Manhattan, particularly in Queens.
 
 Interestingly, these patterns can also be viewed alongside each brand's market positioning. Equinox and Barry's offer premium fitness experiences, while Planet Fitness and Blink Fitness focus on more affordable options.
 
@@ -463,9 +465,9 @@ leaflet(nta_gym_interactive) |>
 
 Does my neighborhood have enough fitness facilities? What about yours?
 
-To find out, I compared the number of fitness facilities with NTA population data and calculated the number of facilities per 10,000 residents. Areas with zero population (such as parks) and those with fewer than 1,000 residents were excluded to avoid unusually high density values caused by very small populations.
+To find out, I compared the number of fitness facilities with NTA population data and calculated **the number of facilities per 10,000 residents**. Areas with zero population (such as parks) and those with fewer than 1,000 residents were excluded to avoid unusually high density values caused by very small populations.
 
-The map shows that neighborhoods in central and southern Manhattan, as well as parts of Brooklyn and Queens closer to Manhattan, generally have higher fitness facility densities. This matches the overall distribution in the first map, where these areas also have more fitness facilities. Interestingly, some outer neighborhoods in Staten Island also have relatively high densities, possibly because they have smaller populations.
+The map shows that neighborhoods in **central and southern Manhattan**, as well as parts of Brooklyn and Queens closer to Manhattan, generally have higher fitness facility densities. This matches the overall distribution in the first map, where these areas also have more fitness facilities. Interestingly, some outer neighborhoods in Staten Island also have relatively high densities, possibly because they have smaller populations.
 
 
 ```{r density-histogram,echo=TRUE}
@@ -503,7 +505,11 @@ ggplot(gym_rate_dist, aes(x = gym_rate)) +
   )
 ```
 
-The histogram gives us a bigger picture of fitness facility availability across NYC. Most neighborhoods have fewer than 1 fitness facility per 10,000 residents, with a median of approximately 0.5. The distribution is strongly right-skewed, meaning that while most neighborhoods have relatively low facility densities, a small number have much higher rates, reaching around 2–8 facilities per 10,000 residents.
+The histogram gives us a bigger picture of fitness facility availability across NYC. Most neighborhoods have **fewer than 1 fitness facility per 10,000 residents**, with a median of approximately **0.5**. The distribution is strongly right-skewed, meaning that while most neighborhoods have relatively low facility densities, a small number have much higher rates, reaching around 2–8 facilities per 10,000 residents.
 
-So, even though some neighborhoods have plenty of options, others have much fewer fitness facilities relative to their population.
+In other words, **while some neighborhoods have plenty of options, others have much fewer fitness facilities relative to their population.**
 
+
+But why is that? What makes some NYC neighborhoods have more gyms than others? Is it education, income, or maybe something else? I decided to take a closer look at these neighborhood characteristics to see what the data might tell me.
+
+Want to see what comes next? Keep scrolling to explore the [**next part**](demo.html) of our project!
