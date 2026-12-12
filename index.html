@@ -11,7 +11,7 @@
 
 
 
-<title>Beyond the Gym: Exploring Socioeconomic Inequality and Health Equity in New York City</title>
+<title>index.knit</title>
 
 <script src="site_libs/header-attrs-2.32/header-attrs.js"></script>
 <script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
@@ -295,12 +295,146 @@ $(document).ready(function () {
 
 
 
-<h1 class="title toc-ignore">Beyond the Gym: Exploring Socioeconomic
-Inequality and Health Equity in New York City</h1>
 
 </div>
 
 
+<style>
+
+/* Overall background */
+body {
+background-color: #F6F4EE;
+font-family: Arial, sans-serif;
+color: #193B35;
+}
+
+.main-container {
+max-width: 1200px !important;
+width: 92% !important;
+margin: 0 auto !important;
+padding: 0 !important;
+box-sizing: border-box;
+}
+
+/* Hero section */
+.hero {
+background-color: #F6F4EE;
+width: 100%;
+padding: 25px 0 35px 0;
+box-sizing: border-box;
+text-align: left;
+}
+
+/* Main title */
+.main-title {
+font-family: 'Bebas Neue', 'Arial Narrow', sans-serif;
+font-size: clamp(48px, 9.5vw, 112px);
+font-weight: 900;
+line-height: 1;
+letter-spacing: 1px;
+color: #172D43;
+-webkit-text-stroke: 1.2px #D6B6A3;
+text-shadow: 3px 3px 0px #C58F79;
+white-space: nowrap;
+margin: 0 0 5px 0;
+}
+
+/* Subtitle */
+.subtitle {
+font-family: Georgia, 'Times New Roman', serif;
+font-size: clamp(20px, 4.2vw, 46px);
+font-weight: bold;
+color: #111111;
+line-height: 1.15;
+margin: 0 0 8px 0;
+}
+
+/* Description */
+.description {
+font-family: Arial, sans-serif;
+font-size: clamp(13px, 2.5vw, 27px);
+font-weight: 500;
+color: #222222;
+letter-spacing: 0.2px;
+line-height: 1.2;
+margin: 0;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+.hero {
+padding: 25px 20px 30px 20px;
+}
+
+.main-title {
+white-space: normal;
+font-size: 13vw;
+}
+}
+
+
+.story-cards {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 16px;
+margin: 35px 0 50px 0;
+}
+
+.story-card {
+display: flex;
+flex-direction: column;
+justify-content: center;
+background-color: #E8E3D8;
+color: #193B35;
+padding: 25px 22px;
+text-decoration: none !important;
+border-radius: 5px;
+transition: all 0.25s ease;
+border-left: 5px solid #C58F79;
+min-height: 150px;
+}
+
+.story-card:hover {
+background-color: #DCD5C8;
+transform: translateX(6px);
+color: #193B35;
+}
+
+.story-name {
+font-size: 20px;
+font-weight: 700;
+margin-bottom: 8px;
+letter-spacing: 0.3px;
+color: #193B35;
+}
+
+.story-question {
+font-size: 14px;
+font-weight: 400;
+color: #444444;
+line-height: 1.5;
+}
+
+@media (max-width: 768px) {
+.story-cards {
+grid-template-columns: 1fr;
+}
+}
+
+</style>
+<!-- Google font -->
+<p><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet"></p>
+<div class="hero">
+<div class="main-title">
+<p>BEYOND THE GYM</p>
+</div>
+<div class="subtitle">
+<p>Who has access to a healthier life?</p>
+</div>
+<div class="description">
+<p>EXPLORE FITNESS ACCESS AND HEALTH EQUITY ACROSS NYC</p>
+</div>
+</div>
 <p><img src="images/what-is-fitness-exercise-health-benefits-alt-1440x810.webp" style="width:100%; border-radius: 10px; margin-bottom: 20px;">
 <br></p>
 <p>New York City has almost 900 gyms—but just because one shows up on
@@ -310,27 +444,54 @@ whether people can stick with staying active. And those things look
 different from one neighborhood to the next.</p>
 <p>This project looks <em>beyond the gym</em> to ask a bigger question:
 How well do fitness resources actually line up with the people and
-health needs of each community? We start with a <a
-href="gym.html">citywide overview</a> of where facilities and gym chains
-are located, then explore how demographic and socioeconomic factors
-relate to gym density across NYC neighborhoods <a href="demo.html">What
+health needs of each community? We start with a
+<a href="gym.html" style="font-size: 1.3em; font-weight: bold;">Citywide
+Overview</a> of where facilities and gym chains are located, then
+explore how demographic and socioeconomic factors relate to gym density
+across NYC neighborhoods
+<a href="demo.html" style="font-size: 1.3em; font-weight: bold;">What
 Shapes Gym Density</a>, before diving into three community-focused
 stories:</p>
-<ul>
-<li><p><strong><a href="cumc_guide.html">CUIMC Student Gym
-Guide</a>:</strong> which gyms fit a student’s commute, schedule, and
-budget from 50 Haven</p></li>
-<li><p><strong><a href="falls.html">Staying Steady at 65+</a>:</strong>
-whether neighborhoods with more fall hospitalizations among older adults
-have fewer places to build strength and balance</p></li>
-<li><p><strong><a href="diabetes.html">Diabetes &amp; Gym
-Access</a>:</strong> how access to gyms and recreation centers compares
-across communities with different diabetes rates</p></li>
-</ul>
-<p>Explore each story from the <strong>Deep Dives</strong> menu, or read
-the full <a href="report.html">Report</a> for our methods and
-findings.<br />
-<br> <br></p>
+<div class="story-cards">
+<a href="cumc_guide.html" class="story-card">
+<div class="story-name">
+<ol style="list-style-type: decimal">
+<li>CUIMC Student Gym Guide
+</div>
+<div class="story-question">
+Which gyms fit a student’s commute, schedule, and budget from 50 Haven
+</div>
+</a></li>
+</ol>
+<a href="falls.html" class="story-card">
+<div class="story-name">
+<ol start="2" style="list-style-type: decimal">
+<li>Staying Steady at 65+
+</div>
+<div class="story-question">
+Whether neighborhoods with more fall hospitalizations among older adults
+have fewer places to build strength and balance
+</div>
+</a></li>
+</ol>
+<a href="diabetes.html" class="story-card">
+<div class="story-name">
+<ol start="3" style="list-style-type: decimal">
+<li>Diabetes &amp; Gym Access
+</div>
+<div class="story-question">
+How access to gyms and recreation centers compares across communities
+with different diabetes rates
+</div>
+</a></li>
+</ol>
+</div>
+<p>Click on the highlighted links or story cards above to jump to the
+topics that interest you. Explore the <strong>Deep Dives</strong> menu
+for a closer look at each community story, or read the full <a
+href="report.html">Report</a> for a more comprehensive account of our
+methods and findings.</p>
+<p><br> <br></p>
 <div id="explore-the-project" class="section level2">
 <h2>Explore the Project</h2>
 <p><a href="https://github.com/anna-yl6377/p8105_final_project" target="_blank" style="display: inline-flex; align-items: center; gap: 8px; background-color: #24292e; color: white; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-weight: bold; margin-top: 10px;">
@@ -348,6 +509,9 @@ GitHub Repository </a></p>
 <p>Xieyu Liu</p>
 <p>Luyao Mao</p>
 <p>Yixuan Li</p>
+</div>
+</div>
+</div>
 </div>
 
 
