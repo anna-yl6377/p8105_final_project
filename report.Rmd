@@ -82,7 +82,8 @@ Our motivation and initial questions were inspired by prior research in public h
 
 Our initial questions focused on different aspects that gym access and gym density reflected:  
 
-- What are geographic distribution and density of different fitness facilities across NYC?  
+- Are fitness options accessible and diverse across NYC?
+
 - What’s the best gym in NYC for a CUMC student?  
 
 - Do the neighborhoods with the highest fall hospitalization rates among 65+ have the fewest places to do strength and balance training?  
