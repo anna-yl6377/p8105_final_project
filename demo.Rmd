@@ -379,9 +379,13 @@ Since median household income was retained at the Census Tract level, its relati
 ```{r income-scatterplot, class.source="fold-hide", fig.width=8, fig.height=6}
 income_raw_density_plot <-
   ggplot(
-  tract_analysis,
-  aes(x = median_household_income, y = gym_density)
-) +
+    tract_analysis |>
+      filter(
+        !is.na(median_household_income),
+        !is.na(gym_density)
+      ),
+    aes(x = median_household_income, y = gym_density)
+  ) +
   geom_point(alpha = 0.5, color = "#3B82A0") +
   labs(
     title = "Gym Density vs. Median Household Income",
@@ -390,16 +394,17 @@ income_raw_density_plot <-
   ) +
   theme_minimal() +
   theme(
-    plot.title = element_text(face = "bold",size = 16, hjust = 0.5)
+    plot.title = element_text(face = "bold", size = 16, hjust = 0.5)
   )
 
 income_log_density_plot <-
   ggplot(
-    tract_analysis,
-    aes(
-      x = median_household_income,
-      y = log_gym_density
-    )
+    tract_analysis |>
+      filter(
+        !is.na(median_household_income),
+        !is.na(log_gym_density)
+      ),
+    aes(x = median_household_income, y = log_gym_density)
   ) +
   geom_point(color = "#3977A8", alpha = 0.5) +
   theme_minimal() +

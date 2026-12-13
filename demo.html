@@ -931,9 +931,13 @@ class="section level3">
 <h3>Bivariate Analysis of Income and Gym Density</h3>
 <pre class="r fold-hide"><code>income_raw_density_plot &lt;-
   ggplot(
-  tract_analysis,
-  aes(x = median_household_income, y = gym_density)
-) +
+    tract_analysis |&gt;
+      filter(
+        !is.na(median_household_income),
+        !is.na(gym_density)
+      ),
+    aes(x = median_household_income, y = gym_density)
+  ) +
   geom_point(alpha = 0.5, color = &quot;#3B82A0&quot;) +
   labs(
     title = &quot;Gym Density vs. Median Household Income&quot;,
@@ -942,16 +946,17 @@ class="section level3">
   ) +
   theme_minimal() +
   theme(
-    plot.title = element_text(face = &quot;bold&quot;,size = 16, hjust = 0.5)
+    plot.title = element_text(face = &quot;bold&quot;, size = 16, hjust = 0.5)
   )
 
 income_log_density_plot &lt;-
   ggplot(
-    tract_analysis,
-    aes(
-      x = median_household_income,
-      y = log_gym_density
-    )
+    tract_analysis |&gt;
+      filter(
+        !is.na(median_household_income),
+        !is.na(log_gym_density)
+      ),
+    aes(x = median_household_income, y = log_gym_density)
   ) +
   geom_point(color = &quot;#3977A8&quot;, alpha = 0.5) +
   theme_minimal() +
