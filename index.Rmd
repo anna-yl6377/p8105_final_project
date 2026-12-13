@@ -212,4 +212,4 @@ Click on the highlighted links or story cards above to jump to the topics that i
 
 
 <br>
-[**Yixuan Li**](https://www.linkedin.com/in/yixuan-li-849788424/): Conducted the analysis for [What Shapes Gym Density](demo.html).
+[**Yixuan Li**](https://www.linkedin.com/in/yixuan-li-849788424/): Conducted the analysis for [What Shapes Gym Density? Exploring Correlations](demo.html); Editted the video.

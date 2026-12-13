@@ -303,7 +303,7 @@ poverty_clean = poverty_raw |>
   )
 
 ```
-The poverty rate was calculated as the percentage of the population living below the poverty level, serving as an indicator of the neighborhood's economic disadvantage..
+The poverty rate was calculated as the percentage of the population living below the poverty level, serving as an indicator of the neighborhood's economic disadvantage.
 
 **1.3 Insurance Data**
 ```{r}
