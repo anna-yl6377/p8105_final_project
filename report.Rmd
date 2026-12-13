@@ -89,10 +89,7 @@ Our initial questions focused on different aspects that gym access and gym densi
 
 - How are demographic and socioeconomic characteristics related to gym density across NYC neighborhoods? 
 
-- What’s the best gym in NYC for a CUMC student?  
-
 - Which gyms fit a CUIMC student’s schedule, equipment needs and budget when starting from 50 Haven?
-
 
 - Do the neighborhoods with the highest fall hospitalization rates among 65+ have the fewest places to do strength and balance training?  
 
@@ -115,15 +112,13 @@ Our initial questions focused on different aspects that gym access and gym densi
 
 Although the NTA dataset provides population information from the 2020 Census, we used 2024 census tract-level estimates to obtain more recent demographic information. These data were subsequently matched and aggregated to NTA boundaries to support neighborhood-level analysis.
 <hr>
-<<<<<<< HEAD
+
 #### What Shapes Gym Density? Exploring Correlations!
 
 The 2024 American Community Survey (ACS) 5-Year Estimates were retrieved directly from the U.S. Census Bureau using the tidycensus package in R. We extracted demographic and socioeconomic estimates at the Census Tract level for subsequent neighborhood-level analysis.
 <hr>
-#### CUMC Student Gym Guide
-=======
+
 #### CUIMC Gym Finder {#cumc-student-gym-guide}
->>>>>>> origin/main
 We selected 15 branches, including 50 Haven and Dodge Fitness Center. This purposive sample covers multiple locations of several brands. We linked three tables by branch ID: [membership and facility evidence](cumc/data/nearby_gyms.csv), [regular opening hours](cumc/data/hours.csv), and [modeled subway routes](cumc/data/transit_estimates.csv). The first two tables retain source links. Some rates come from third-party listings. A facility flag records whether we found supporting evidence. An unlisted rack can therefore exclude a gym even when the gym actually has one.  
 <hr>
 #### Staying Steady at 65+  
@@ -329,7 +324,6 @@ population_total = age_data |>
 ```
 
 2024 ACS 5-year estimates were retrieved using the `tidycensus` package. The total population estimates and margins of error (MOEs) were extracted for each census tract for subsequent neighborhood-level analysis.
-<<<<<<< HEAD
 <hr>
 #### What Shapes Gym Density?Exploring Correlations!
 
@@ -354,11 +348,8 @@ population_total = age_data |>
 
 - Census Tract-level dataset: Contains 2,243 observations, with each row representing one Census Tract. It includes Census Tract GEOIDs, median household income estimates, associated margins of error (MOEs), and poverty-related measures. This dataset is used for the supplementary analysis of median household income and gym density.
 <hr>
-#### CUMC Student Gym Guide  
-=======
-<hr> 
+
 #### CUIMC Gym Finder {#cumc-student-gym-guide-1}
->>>>>>> origin/main
 
 For each visit, training starts at the later of arrival and opening. We keep a gym if training ends before or at closing, the return trip fits the deadline, all requested facilities are documented, and we have an eligible priced access option. Route estimates combine walking and rail segments, six minutes of waiting per paid ride, and equal outbound and return times. Costs assume a November 22 signup, four visits per week in the example, a four-week month and $3 per paid ride. They include known signup charges and minimum commitments. This measures financial commitment over a chosen training period; actual payment dates, fare caps and taxes can change out-of-pocket spending.  
 <hr>  
@@ -1180,46 +1171,48 @@ The VIF values were all below the commonly used threshold of 5, suggesting no su
 Because median household income was retained at the Census Tract level, its relationship with gym density was examined separately using the tract-level dataset.
 
 ```{r income-scatterplots, fig.width=8, fig.height=5}
-income_raw_density_plot <- ggplot(
-  tract_analysis,
-  aes(
-    x = median_household_income,
-    y = gym_density
-  )
-) +
-  geom_point(
-    alpha = 0.5,
-    color = "#3B82A0"
+income_raw_density_plot <-
+  ggplot(
+    tract_analysis |>
+      filter(
+        !is.na(median_household_income),
+        !is.na(gym_density)
+      ),
+    aes(x = median_household_income, y = gym_density)
   ) +
+  geom_point(alpha = 0.5, color = "#3B82A0") +
   labs(
-    title = "Raw Gym Density vs. Median Household Income",
+    title = "Gym Density vs. Median Household Income",
     x = "Median Household Income ($)",
     y = "Gym Density (per 1,000 residents)"
   ) +
   theme_minimal() +
   theme(
-    plot.title = element_text(face = "bold", hjust = 0.5)
+    plot.title = element_text(face = "bold", size = 16, hjust = 0.5)
   )
 
-income_log_density_plot <- ggplot(
-  tract_analysis,
-  aes(
-    x = median_household_income,
-    y = log_gym_density
-  )
-) +
-  geom_point(
-    alpha = 0.5,
-    color = "#3977A8"
+income_log_density_plot <-
+  ggplot(
+    tract_analysis |>
+      filter(
+        !is.na(median_household_income),
+        !is.na(log_gym_density)
+      ),
+    aes(x = median_household_income, y = log_gym_density)
   ) +
+  geom_point(color = "#3977A8", alpha = 0.5) +
+  theme_minimal() +
   labs(
     title = "Log Gym Density vs. Median Household Income",
     x = "Median Household Income ($)",
     y = "Log(1 + Gym Density)"
   ) +
-  theme_minimal() +
   theme(
-    plot.title = element_text(face = "bold", hjust = 0.5)
+    plot.title = element_text(
+      face = "bold",
+      size = 16,
+      hjust = 0.5
+    )
   )
 
 income_raw_density_plot
@@ -1389,12 +1382,10 @@ income_regression_plot
 ```
 The fitted regression line illustrates the positive relationship between median household income and log gym density across Census Tracts. Further analysis is needed to investigate other factors that may contribute to the observed variation in gym density.
 <hr>
-#### CUMC Student Gym Guide  
-=======
+
 #### CUIMC Gym Finder {#cumc-student-gym-guide-2}
 
 <span id="cuimc-gym-finder"></span>
->>>>>>> origin/main
 
 **Saturday evening example**
 
