@@ -84,6 +84,8 @@ Our initial questions focused on different aspects that gym access and gym densi
 
 - Are fitness options accessible and diverse across NYC?
 
+- How are demographic and socioeconomic characteristics related to gym density across NYC neighborhoods? 
+
 - What’s the best gym in NYC for a CUMC student?  
 
 - Do the neighborhoods with the highest fall hospitalization rates among 65+ have the fewest places to do strength and balance training?  
@@ -107,6 +109,7 @@ Our initial questions focused on different aspects that gym access and gym densi
 
 Although the NTA dataset provides population information from the 2020 Census, we used 2024 census tract-level estimates to obtain more recent demographic information. These data were subsequently matched and aggregated to NTA boundaries to support neighborhood-level analysis.
 <hr>
+#### What Shapes Gym Density?
 #### CUMC Student Gym Guide
 We selected 15 branches, including 50 Haven and Dodge Fitness Center. This purposive sample covers multiple locations of several brands. We linked three tables by branch ID: [membership and facility evidence](cumc/data/nearby_gyms.csv), [regular opening hours](cumc/data/hours.csv), and [modeled subway routes](cumc/data/transit_estimates.csv). The first two tables retain source links. Some rates come from third-party listings. A facility flag records whether we found supporting evidence. An unlisted rack can therefore exclude a gym even when the gym actually has one.  
 <hr>
