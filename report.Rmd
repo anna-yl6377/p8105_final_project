@@ -858,8 +858,7 @@ The histogram provides an overview of fitness facility density across NYC neighb
 Overall, this suggests an uneven distribution of fitness facilities relative to population across NYC neighborhoods. While some neighborhoods have relatively high facility availability, many others have considerably fewer facilities per capita.
 
 <hr>
-<<<<<<< HEAD
-#### What Shapes Gym Density?Exploring Correlations!
+#### What Shapes Gym Density? Exploring Correlations!
 
 This study examines the associations between gym density and four socioeconomic indicators at the Neighborhood Tabulation Area (NTA) level. A supplementary Census Tract-level analysis explores the relationship between median household income and gym density at a finer geographic scale.
 
@@ -1380,6 +1379,7 @@ income_regression_plot <-
 
 income_regression_plot
 ```
+
 The fitted regression line illustrates the positive relationship between median household income and log gym density across Census Tracts. Further analysis is needed to investigate other factors that may contribute to the observed variation in gym density.
 <hr>
 
