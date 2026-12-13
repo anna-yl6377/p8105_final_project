@@ -109,7 +109,10 @@ Our initial questions focused on different aspects that gym access and gym densi
 
 Although the NTA dataset provides population information from the 2020 Census, we used 2024 census tract-level estimates to obtain more recent demographic information. These data were subsequently matched and aggregated to NTA boundaries to support neighborhood-level analysis.
 <hr>
-#### What Shapes Gym Density?
+#### What Shapes Gym Density? Exploring Correlations!
+
+The 2024 American Community Survey (ACS) 5-Year Estimates were retrieved directly from the U.S. Census Bureau using the tidycensus package in R. We extracted demographic and socioeconomic estimates at the Census Tract level for subsequent neighborhood-level analysis.
+<hr>
 #### CUMC Student Gym Guide
 We selected 15 branches, including 50 Haven and Dodge Fitness Center. This purposive sample covers multiple locations of several brands. We linked three tables by branch ID: [membership and facility evidence](cumc/data/nearby_gyms.csv), [regular opening hours](cumc/data/hours.csv), and [modeled subway routes](cumc/data/transit_estimates.csv). The first two tables retain source links. Some rates come from third-party listings. A facility flag records whether we found supporting evidence. An unlisted rack can therefore exclude a gym even when the gym actually has one.  
 <hr>
@@ -316,7 +319,28 @@ population_total = age_data |>
 ```
 
 2024 ACS 5-year estimates were retrieved using the `tidycensus` package. The total population estimates and margins of error (MOEs) were extracted for each census tract for subsequent neighborhood-level analysis.
-<hr> 
+<hr>
+#### What Shapes Gym Density?Exploring Correlations!
+
+**1. Five Indicators**
+- We selected five socioeconomic indicators to examine their relationships with gym density:
+  1.**Median Household Income:** Median household income in US dollars.
+  2.**Poverty Rate:** Percentage of the population living below the poverty level.
+  3.**Uninsured Rate:** Percentage of the total population without health insurance.
+  4.**High School Attainment Rate:** Percentage of residents aged 25 and older with a high school education or higher.
+  5.**Bachelor's Degree Attainment Rate:** Percentage of residents aged 25 and older with a bachelor's degree or higher.
+
+- All five indicators were obtained and cleaned at the Census Tract level. The cleaned datasets were combined with total population estimates and margins of error (MOEs) to support subsequent analysis. Using a geographic crosswalk, Census Tracts were linked to Neighborhood Tabulation Areas (NTAs). Population and demographic estimates were then aggregated to the NTA level to calculate poverty, uninsured, and educational attainment rates for neighborhood-level analysis.
+
+- Median household income was retained at the Census Tract level because tract-level median values cannot be directly aggregated to produce a valid NTA-level median. It was therefore analyzed separately to examine its relationship with gym density at a finer geographic scale.
+
+**2. Final Analytical Datasets**
+We constructed two analytical datasets at different geographic levels to examine the relationships between gym density and socioeconomic characteristics.
+
+- NTA-level dataset (nyc_final_analysis): Contains 214 observations, with each row representing one Neighborhood Tabulation Area (NTA). It includes geographic identifiers, population estimates, socioeconomic indicators, and gym distribution measures. This dataset is used for the primary correlation and multiple linear regression analyses.
+
+- Census Tract-level dataset: Contains 2,243 observations, with each row representing one Census Tract. It includes Census Tract GEOIDs, median household income estimates, associated margins of error (MOEs), and poverty-related measures. This dataset is used for the supplementary analysis of median household income and gym density.
+<hr>
 #### CUMC Student Gym Guide  
 
 For each visit, training starts at the later of arrival and opening. We keep a gym if training ends before or at closing, the return trip fits the deadline, all requested facilities are documented, and we have an eligible priced access option. Route estimates combine walking and rail segments, six minutes of waiting per paid ride, and equal outbound and return times. Costs assume a November 22 signup, four visits per week in the example, a four-week month and $3 per paid ride. They include known signup charges and minimum commitments. This measures financial commitment over a chosen training period; actual payment dates, fare caps and taxes can change out-of-pocket spending.  
@@ -826,6 +850,9 @@ The histogram provides an overview of fitness facility density across NYC neighb
 Overall, this suggests an uneven distribution of fitness facilities relative to population across NYC neighborhoods. While some neighborhoods have relatively high facility availability, many others have considerably fewer facilities per capita.
 
 <hr>
+#### What Shapes Gym Density?Exploring Correlations!
+
+<hr>
 #### CUMC Student Gym Guide  
 
 **Saturday evening example**
@@ -1269,6 +1296,14 @@ In `r sum(dm_gaps$closer)` of the `r nrow(dm_gaps)` tracts, a public center was 
 3. Most neighborhoods have relatively low facility density, while a small number have substantially higher rates.
 
 </details>
+  <summary><strong>What Shapes Gym Density? Exploring Correlations!</strong></summary>
+1. Education: Higher high school attainment was positively associated with gym density, even after adjusting for other socioeconomic indicators.
+
+2. Limited Explanatory Power: The selected socioeconomic indicators explained only a small proportion of neighborhood-level variation in gym density.
+
+3. Income: Median household income showed a significant positive linear association with gym density at the Census Tract level, with higher-income areas generally having greater gym density.
+
+4. Overall Pattern: Gym distribution was associated with socioeconomic conditions, particularly educational attainment and income, although these factors alone did not fully explain its variation.
 
 <details>
   <summary><strong>Staying Steady at 65+ </strong></summary>
@@ -1315,6 +1350,14 @@ In `r sum(dm_gaps$closer)` of the `r nrow(dm_gaps)` tracts, a public center was 
 4. **Geographic and temporal scope:**Future analysis could consider cross-neighborhood access and changes in facility locations over time.
 
 </details>
+  <summary><strong>What Shapes Gym Density? Exploring Correlations!</strong></summary>
+1. **Geographic Aggregation**: Converting Census Tract-level data to NTA-level data may introduce aggregation bias and potentially obscure within-neighborhood variations.
+
+2. **Sample Size**: The NTA-level analysis includes a relatively limited number of observations, which may reduce statistical power and limit the ability to detect associations.
+
+3. **Limited Causal Interpretation**: The observational nature of the study prevents us from establishing causal relationships between socioeconomic characteristics and gym density.
+
+4. **Unmeasured Factors**: Other factors, such as land use, commercial rent, transportation access, and gym affordability, were not included and may also influence gym distribution.
 
 <details>
   <summary><strong>Staying Steady at 65+ </strong></summary>
@@ -1360,6 +1403,15 @@ The distribution of fitness facilities provides a useful overview of the fitness
 - Consider travel distance and proximity to fitness facilities to gain a better understanding of how easily residents can access different fitness options.
 
 </details>
+<summary><strong>What Shapes Gym Density? Exploring Correlations!</strong></summary>
+
+- Refining the Analysis: Incorporate additional socioeconomic and neighborhood characteristics, explore different geographic scales, and apply more robust statistical methods to better identify factors associated with gym density.
+
+- Exploring Causal Relationships: Move beyond observational correlations by using longitudinal data and stronger research designs to investigate potential causal relationships between socioeconomic conditions and gym distribution.
+
+- Assessing Actual Accessibility: Extend the analysis beyond facility density to consider travel distance, transportation options, and membership affordability.
+
+- Informing Equitable Planning: Use these findings to identify potentially underserved neighborhoods and support more equitable fitness resource planning.
 
 <details>
   <summary><strong>Staying Steady at 65+ </strong></summary>
