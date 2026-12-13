@@ -486,7 +486,7 @@ ggplot(
       linewidth = 0.8
     ),
     panel.spacing = unit(1.2, &quot;lines&quot;),
-    panel.grid.minor = element_blank(),
+    panel.grid.minor = element_blank()
   )</code></pre>
 <p><img src="demo_files/figure-html/nta-scatterplots-1.png" alt="" width="1152" />
 The scatterplots show that raw gym density is highly concentrated near
@@ -1169,7 +1169,7 @@ class="section level3">
     alpha = 0.15
   ) +
   labs(
-    title = &quot;Log Gym Density vs. Median Income&quot;,
+    title = &quot;Log Gym Density vs. Median household Income&quot;,
     subtitle = &quot;Census Tract-Level Linear Regression&quot;,
     x = &quot;Median Household Income ($)&quot;,
     y = &quot;Log(1 + Gym Density)&quot;

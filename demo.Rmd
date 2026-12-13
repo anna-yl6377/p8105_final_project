@@ -118,7 +118,7 @@ ggplot(
       linewidth = 0.8
     ),
     panel.spacing = unit(1.2, "lines"),
-    panel.grid.minor = element_blank(),
+    panel.grid.minor = element_blank()
   )
 ```
 The scatterplots show that raw gym density is highly concentrated near zero across NYC Neighborhood Tabulation Areas, making it difficult to identify clear patterns in its relationship with socioeconomic characteristics. After applying a log transformation, the data show more visible trends, with a slight linear pattern emerging across the indicators. This suggests that the transformation helps reveal underlying variation in gym density that is less apparent in the raw data. However, the observed trends appear relatively weak, and further correlation analysis is needed to assess the strength and direction of these relationships.
@@ -525,7 +525,7 @@ income_regression_plot <-
     alpha = 0.15
   ) +
   labs(
-    title = "Log Gym Density vs. Median Income",
+    title = "Log Gym Density vs. Median household Income",
     subtitle = "Census Tract-Level Linear Regression",
     x = "Median Household Income ($)",
     y = "Log(1 + Gym Density)"
