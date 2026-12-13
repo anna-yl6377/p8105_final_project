@@ -275,7 +275,20 @@ The Spearman's rank correlation analysis shows that gym density is positively as
 
 ### Multiple Linear Regression
 
-Having explored the pairwise correlations between gym density and neighborhood characteristics, we next use multiple linear regression to examine their joint associations with gym density while accounting for the other predictors.
+Having explored the pairwise correlations between gym density and neighborhood characteristics, we next use multiple linear regression to examine their joint associations with gym density while accounting for the other predictors with a model of the following form:
+
+$$
+\begin{aligned}
+\log(1+\text{Gym Density})
+=&\ \beta_0
++\beta_1\text{Poverty Rate}\\
+&+\beta_2\text{High School Attainment}\\
+&+\beta_3\text{Bachelor's Degree Attainment}\\
+&+\beta_4\text{Uninsured Rate}
++\epsilon
+\end{aligned}
+$$
+where \(i\) indexes NTAs and \(\epsilon_i\) represents the error term.
 
 ```{r nta-regression, class.source="fold-hide"}
 regression_table <- as.data.frame(
@@ -290,7 +303,7 @@ knitr::kable(
 ```
 The multiple linear regression results show that high school attainment rate is the only statistically significant predictor of gym density (β = `r round(coef(model)[["high_school_rate"]], 4)`, p = `r round(summary(model)$coefficients["high_school_rate", "Pr(>|t|)"], 4)`), after adjusting for other variables. Poverty rate (p = `r round(summary(model)$coefficients["poverty_rate", "Pr(>|t|)"], 4)`), bachelor's attainment rate (p = `r round(summary(model)$coefficients["bachelors_rate", "Pr(>|t|)"], 4)`), and uninsured rate (p = `r round(summary(model)$coefficients["uninsured_rate", "Pr(>|t|)"], 4)`) are not statistically significant.
 
-
+#### Check Multiple Linear Regression Model Fit
 ```{r nta-model-fit, class.source="fold-hide"}
 model_summary <- summary(model)
 
@@ -467,7 +480,17 @@ Pearson correlation analysis also revealed a positive linear association between
 
 ### Modeling the Income–Gym Density Relationship: Simple Linear Regression 
 
-To further examine the linear relationship between median household income and gym density, a simple linear regression model was fitted using log-transformed gym density as the outcome and median household income as the predictor.
+To further examine the linear relationship between median household income and gym density, a simple linear regression model was fitted using log-transformed gym density as the outcome and median household income as the predictor. We used simple linear regression model of the following form:
+
+$$
+\begin{aligned}
+\log(1+\text{Gym Density})
+&= \beta_0
++ \beta_1\text{Median Household Income}
++ \epsilon
+\end{aligned}
+$$
+where \(\epsilon\) represents the error term.
 
 ```{r income-regression, class.source="fold-hide"}
 income_model <- lm(
@@ -489,6 +512,7 @@ knitr::kable(
 The simple linear regression analysis identified a statistically significant positive association between median household income and log-transformed gym density (β = `r format(unname(coef(income_model)[2]), scientific = TRUE, digits = 3)`, p < 0.001). This indicates that census tracts with higher median household income tend to have higher predicted gym density. These findings are consistent with the positive associations observed in both Pearson and Spearman correlation analyses.
 
 
+#### Check Simple Linear Regression Model Fit
 The R-squared and adjusted R-squared values summarize how much variation in log-transformed gym density is explained by median household income.
 ```{r}
 knitr::kable(
@@ -500,6 +524,7 @@ knitr::kable(
   table.attr = 'style="width:100%;"'
 )
 ```
+The model explained approximately 9.44% of the variation in log-transformed gym density (R² = 0.0944), indicating that median household income alone has limited explanatory power.
 
 ### Regression Scatterplot with Fitted Line
 ```{r}
@@ -555,3 +580,13 @@ income_regression_plot <-
 income_regression_plot
 ```
 
+Future analyses could incorporate additional demographic, socioeconomic, and neighborhood-level factors to better understand the variation in gym density.
+
+## To Sum Up
+- Overall patterns: Gym density tended to be higher in NTAs with greater educational attainment, while poverty and uninsured rates showed negative bivariate associations with gym density.
+
+- Adjusted associations: When all four indicators were considered together, high school attainment was the only statistically significant predictor. Although bachelor's degree attainment showed the strongest positive bivariate association, its independent association was not statistically significant after adjustment. Poverty and uninsured rates were also not significant in the multiple regression model.
+
+- Income at a finer geographic scale: The supplementary Census Tract-level analysis revealed a positive association between median household income and gym density. However, income alone explained only a modest proportion of the variation (R² = 0.0944).
+
+- Looking ahead: Together, these findings suggest that socioeconomic characteristics are related to gym density, but do not fully explain its geographic variation. Incorporating additional neighborhood-level factors may provide a more complete picture of gym distribution across NYC.
