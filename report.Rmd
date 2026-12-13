@@ -916,8 +916,8 @@ nta_plot_data <- nyc_final_analysis |>
     variable = recode(
       variable,
       poverty_rate = "Poverty Rate",
-      high_school_rate = "High School Attainment",
-      bachelors_rate = "Bachelor's Attainment",
+      high_school_rate = "High School Attainment Rate",
+      bachelors_rate = "Bachelor's Attainment Rate",
       uninsured_rate = "Uninsured Rate"
     )
   )
@@ -926,8 +926,14 @@ ggplot(
   nta_plot_data,
   aes(x = value, y = density, color = variable)
 ) +
-  geom_point(alpha = 0.6, size = 1.5) +
-  facet_grid(density_type ~ variable, scales = "free") +
+  geom_point(
+    alpha = 0.6,
+    size = 1.5
+  ) +
+  facet_grid(
+    density_type ~ variable,
+    scales = "free"
+  ) +
   theme_minimal(base_size = 11) +
   labs(
     title = "Gym Density and Socioeconomic Characteristics",
@@ -1054,25 +1060,21 @@ ggplot(
 The heatmap illustrates the positive associations between gym density and educational attainment, as well as the negative associations with poverty and uninsured rates. It also reveals correlations among the socioeconomic predictors, particularly between poverty and high school attainment and between the two educational attainment measures. These relationships warrant further assessment in the regression analysis.
 
 **Multiple Linear Regression**
-**Multiple Linear Regression**
 
 We fitted a multiple linear regression model of the following form:
 
 $$
 \begin{aligned}
-\log(1+\text{Gym Density}_{i})
+\log(1+\text{Gym Density})
 =&\ \beta_0
-+\beta_1\text{Poverty Rate}_{i}\\
-&+\beta_2\text{High School Attainment}_{i}\\
-&+\beta_3\text{Bachelor's Degree Attainment}_{i}\\
-&+\beta_4\text{Uninsured Rate}_{i}
-+\epsilon_i
++\beta_1\text{Poverty Rate}\\
+&+\beta_2\text{High School Attainment}\\
+&+\beta_3\text{Bachelor's Degree Attainment}\\
+&+\beta_4\text{Uninsured Rate}
++\epsilon
 \end{aligned}
 $$
-
 where \(i\) indexes NTAs and \(\epsilon_i\) represents the error term.
-
-where $i$ indexes NTAs and $\epsilon_i$ represents the error term.
 
 ```{r nta-regression}
 regression_table <- as.data.frame(
@@ -1157,7 +1159,7 @@ knitr::kable(
 
 The VIF values were all below the commonly used threshold of 5, suggesting no substantial multicollinearity among the predictors. Therefore, all four indicators were retained in the multiple regression model.
 
-**2. Census Tract-Level Analysis**
+***Part 2: Census Tract-Level Analysis***
 
 **Scatterplots of Median Household Income and Gym Density**
 
@@ -1270,10 +1272,15 @@ Pearson's correlation indicated a modest positive linear association between med
 Given the positive linear association observed in the Pearson correlation analysis, a simple linear regression model was fitted to further examine the relationship between median household income and log-transformed gym density with the linear regression model of the following form:
 
 $$
-\log(1+\text{Gym Density}_i)
-= \beta_0 + \beta_1\text{Median Household Income}_i + \epsilon_i
+\begin{aligned}
+\log(1+\text{Gym Density})
+&= \beta_0
++ \beta_1\text{Median Household Income}
++ \epsilon
+\end{aligned}
 $$
-where \(i\) indexes Census Tracts and \(\epsilon_i\) represents the error term.
+
+where \(\epsilon\) represents the error term.
 
 ```{r income-regression}
 income_model <- lm(
@@ -1314,13 +1321,15 @@ The model explained approximately 9.44% of the variation in log-transformed gym 
 **Regression Scatterplot: Median Household Income vs. Log Gym Density**
 
 ```{r income-regression-plot, fig.width=8, fig.height=5}
-income_regression_plot <- ggplot(
-  tract_analysis,
-  aes(
-    x = median_household_income,
-    y = log_gym_density
-  )
-) +
+income_regression_plot <-
+  tract_analysis |>
+  filter(!is.na(median_household_income)) |>
+  ggplot(
+    aes(
+      x = median_household_income,
+      y = log_gym_density
+    )
+  ) +
   geom_point(
     color = "#3977A8",
     alpha = 0.25,
@@ -1343,16 +1352,27 @@ income_regression_plot <- ggplot(
   theme_minimal(base_size = 11) +
   theme(
     plot.title = element_text(
+      size = 14,
       face = "bold",
       hjust = 0.5
     ),
-    plot.subtitle = element_text(hjust = 0.5),
-    panel.grid.minor = element_blank()
+    plot.subtitle = element_text(
+      size = 10,
+      color = "grey40",
+      hjust = 0.5
+    ),
+    axis.title = element_text(size = 10),
+    axis.text = element_text(size = 9, color = "grey30"),
+    panel.grid.minor = element_blank(),
+    panel.grid.major = element_line(
+      color = "grey90",
+      linewidth = 0.3
+    ),
+    plot.margin = margin(12, 15, 12, 15)
   )
 
 income_regression_plot
 ```
-
 The fitted regression line illustrates the positive relationship between median household income and log gym density across Census Tracts. Further analysis is needed to investigate other factors that may contribute to the observed variation in gym density.
 <hr>
 #### CUMC Student Gym Guide  
