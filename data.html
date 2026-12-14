@@ -693,7 +693,7 @@ poverty_clean = poverty_raw |&gt;
   )</code></pre>
 <p>The poverty rate was calculated as the percentage of the population
 living below the poverty level, serving as an indicator of the
-neighborhood’s economic disadvantage..</p>
+neighborhood’s economic disadvantage.</p>
 <p><strong>1.3 Insurance Data</strong></p>
 <pre class="r"><code>insurance_variables = c(
   total_population = &quot;B27001_001&quot;,
@@ -828,7 +828,7 @@ respectively.</p>
 
 population_by_age_and_sex &lt;- readRDS(
   here::here(&quot;descriptive_gym_analysis&quot;,
-             &quot;population_by_age_and_sex.rds&quot;)
+             &quot;population_by_age.rds&quot;)
 )
 
 population_by_age &lt;- readRDS(
@@ -997,9 +997,24 @@ percentages.</p></li>
 </ul>
 <p><strong>4. Master Table</strong></p>
 <ul>
-<li>59 rows in total. One row per district with fall counts, fall rates
-per 10k for each exercise type, and the three demographic census
-percentages.</li>
+<li><p>59 rows in total. One row per district with fall counts, fall
+rates per 10k for each exercise type, and the three demographic census
+percentages. Some important variables are:</p></li>
+<li><p><code>cd_label</code>: Community district name with community
+district code;</p></li>
+<li><p><code>falls_n</code>: Fall hospitalization raw counts;</p></li>
+<li><p><code>pop65_years</code>: Person-years of adults 65+, the
+denominator for the rate (pooled over several years);</p></li>
+<li><p><code>falls_rate</code>: <code>falls_n</code> /
+<code>pop65_yrs</code> × a scale factor. This is the main
+outcome;</p></li>
+<li><p><code>pop65</code>: Population aged 65+; pulled from the census
+age table;</p></li>
+<li><p><code>pct_poverty_65</code>: % of adults 65+ below the poverty
+line;</p></li>
+<li><p><code>pct_walk_diff_65</code>: % of adults 65+ with ambulatory
+(walking) difficulty.</p></li>
+<li><p><code>pct_alone_65</code>: % of adults 65+ living alone.</p></li>
 </ul>
 <p><br><br />
 <br></p>

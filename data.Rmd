@@ -442,7 +442,7 @@ nyc_acs_clean = income_clean |>
 
 population_by_age_and_sex <- readRDS(
   here::here("descriptive_gym_analysis",
-             "population_by_age_and_sex.rds")
+             "population_by_age.rds")
 )
 
 population_by_age <- readRDS(
@@ -572,7 +572,26 @@ In the fall investigation section, the following data sources are used:\
 
 **4. Master Table**
 
-- 59 rows in total. One row per district with fall counts, fall rates per 10k for each exercise type, and the three demographic census percentages.  
+- 59 rows in total. One row per district with fall counts, fall rates per 10k for each exercise type, and the three demographic census percentages. Some important variables are:  
+
+- `cd_label`: Community district name with community district code;  
+
+- `falls_n`: Fall hospitalization raw counts;  
+
+- `pop65_years`: Person-years of adults 65+, the denominator for the rate (pooled over several years);  
+
+- `falls_rate`: `falls_n` / `pop65_yrs` × a scale factor. This is the main outcome;  
+
+- `pop65`: Population aged 65+; pulled from the census age table;     
+
+- `pct_poverty_65`: % of adults 65+ below the poverty line;  
+
+- `pct_walk_diff_65`:	% of adults 65+ with ambulatory (walking) difficulty.  
+
+- `pct_alone_65`: % of adults 65+ living alone.  
+
+
+
 
 <br>  
 <br>
