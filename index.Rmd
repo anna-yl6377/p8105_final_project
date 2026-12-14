@@ -155,6 +155,7 @@ New York City has almost 900 gyms—but just because one shows up on the map doe
 
 This project looks *beyond the gym* to ask a bigger question: How well do fitness resources actually line up with the people and health needs of each community? We start with a <a href="gym.html" style="font-size: 1.3em; font-weight: bold;">Citywide Overview</a> of where facilities and gym chains are located, then explore how demographic and socioeconomic factors relate to gym density across NYC neighborhoods <a href="demo.html" style="font-size: 1.3em; font-weight: bold;">What Shapes Gym Density</a>, before diving into three community-focused stories:
 
+```{=html}
 <div class="story-cards">
 
 <a href="cumc_guide.html" class="story-card">
@@ -173,6 +174,8 @@ This project looks *beyond the gym* to ask a bigger question: How well do fitnes
 </a>
 
 </div>
+```  
+
 
 Click on the highlighted links or story cards above to jump to the topics that interest you. Explore the **Deep Dives** menu for a closer look at each community story, or read the full [Report](report.html) for a more comprehensive account of our methods and findings.
 
@@ -192,11 +195,14 @@ Click on the highlighted links or story cards above to jump to the topics that i
 ---
 
 ## Project Screencast
+```{r, echo = FALSE}
+library(vembedr)
 
-<video width="100%" controls>
-<source src="video/2.mp4" type="video/mp4">
-</video>
+embed_url("https://youtu.be/T9Mef3DJxn0?si=NjW_OVM2j3leZHbG") |>
+  use_align("center")
+```
 
+<br>
 ## The Team
 [**Hongtong Lin**](https://github.com/hongtonglin): Investigated the story behind "[Staying Steady at 65+](falls.html)"; Set rules for Git workflow; Built the website framework and set the CSS skeleton.  
 <br>

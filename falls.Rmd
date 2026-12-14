@@ -136,6 +136,57 @@ Overall, NYC had an average of around 1,500 falls per 100,000 65+ adults. There 
 <br>
 
 ### Mapping of Fall Rates and Exercise Sites
+  
+```{r, eval=FALSE, class.source = "fold-hide"}
+# --- get a blue-ish color palette for color blind friendly reasons --- #
+sites_break <- cd_map_ll |> pull(sites_per_10k) |> 
+  quantile(probs = seq(0, 1, 0.2)) |> # a list of cut points
+  unique()
+
+# --- define a function: number in, color out --- #
+pal_sites <- colorBin(palette = RColorBrewer::brewer.pal(9, "Blues")[3:9], # drop the lightest colors 
+                      domain  = cd_map_ll |> pull(sites_per_10k),
+                      bins    = sites_break)
+
+# --- create bin labels for legend --- #
+bin_lo   <- head(sites_break, -1)
+bin_hi   <- tail(sites_break, -1)
+bin_lab  <- paste0(round(bin_lo, 1), " – ", round(bin_hi, 1)) # manually create the lag effect
+bin_mid  <- (bin_lo+bin_hi) / 2
+
+
+# --- mapping for site rate --- #
+leaflet_sites <- cd_map_ll |>
+  leaflet() |>
+  addProviderTiles(providers$Esri.WorldGrayCanvas) |>   # WorldGrayCanvas doesn't require API key
+  addPolygons(
+    fillColor   = ~pal_sites(sites_per_10k),
+    fillOpacity = 0.7,
+    color       = "white",   # district border color
+    weight      = 1,         # border line thickness
+    highlightOptions = highlightOptions(weight = 3, color = "black",
+                                        bringToFront = TRUE),
+    label = ~cd_label,       # shows on hover
+    
+    # all texts/labels shown once clicked
+    popup =  ~paste0(
+      "<b>", cd_label, "</b><br>",
+      "Fitness sites per 10k seniors: ", round(sites_per_10k, 1), "<br><hr>",
+      "Commercial gyms: ", n_commercial_gym, "<br>",
+      "YMCA/JCC: ", n_ymca_jcc, "<br>",
+      "NYC Parks Rec Centers: ", n_rec_center, "<br>",
+      "Older Adult Centers: ", n_older_adult_center, "<br>",
+      "Retirement Community Programs (NORC): ", n_norc
+    )
+  ) |>
+  addLegend(colors   = rev(pal_sites(bin_mid)),
+            labels   = rev(bin_lab),
+            title    = "Exercise sites<br>per 10k seniors<br>(quintiles)",
+            position = "bottomright"
+            )
+
+synced_plotly <- sync(leaflet_falls, leaflet_sites)
+```
 
 ```{r echo =FALSE}
 read_rds(here("fall_prevention", "images", "synced_plotly_fall_site.rds")) |> 
@@ -268,6 +319,51 @@ Even in model 2 with the addition of poverty and living-alone as extra predictor
 
 
 Where in NYC has a higher fall rate with a lower access, and where has a lower fall rate with a lower access?
+  
+```{r, eval = FALSE, class.source = "fold-hide"}
+# --- use median as a benchmark bc medians are robust to skew and they split the city into halves --- #
+med_access <- cd_mod |> 
+  pull(total_per_10k) |> median()
+  
+med_falls  <- cd_mod |> 
+  pull(falls_rate) |> median()
+
+# --- split the data frame into 4 areas/sections --- #
+quad_df <- cd_mod |>
+  mutate(
+    quadrant = case_when(
+      falls_rate >= med_falls & total_per_10k <  med_access ~ "High falls, low access",
+      falls_rate >= med_falls & total_per_10k >= med_access ~ "High falls, high access",
+      falls_rate <  med_falls & total_per_10k <  med_access ~ "Low falls, low access",
+      TRUE                                                  ~ "Low falls, high access"
+    ),
+    # text shown when you hover over a point (<br> = line break in plotly)
+    hover = str_c(cd_label,
+                  "<br>Falls per 100k: ", round(falls_rate, 2),
+                  "<br>Exercise Places per 10k seniors: ", round(total_per_10k, 2))
+  )
+
+quad_plot <- quad_df |>
+  ggplot(aes(x = total_per_10k, y = falls_rate, color = quadrant, text = hover)) +
+  geom_point(size = 2) +
+  geom_vline(xintercept = med_access, linetype = "dashed", color = "grey50") +
+  geom_hline(yintercept = med_falls,  linetype = "dashed", color = "grey50") +
+  
+  # log scale to distribute the points more evenly
+  scale_x_log10() +
+  
+  # only the priority quadrant gets a strong color
+  scale_color_manual(values = c("High falls, low access"  = "#bb002f",
+                                "High falls, high access" = "grey60",
+                                "Low falls, low access"   = "grey75",
+                                "Low falls, high access"  = "grey85")) +
+  labs(x = "Exercise places per 10,000 adults 65+ (log scale)",
+       y = "Fall hospitalizations per 100,000 (65+, 2019–2023)",
+       color = NULL) +
+  theme_minimal()
+
+quad_plotly <- plotly::ggplotly(quad_plot, tooltip = "text")
+```
 
 ```{r, echo =FALSE, message = FALSE, warning=FALSE}
 readRDS(here("fall_prevention", "images", "quadrant_plotly.rds"))|> 
@@ -283,7 +379,7 @@ readRDS(here("fall_prevention", "images", "quadrant_plotly.rds"))|>
 
 <br>
 
-<p><strong>Low fall rate, Low access:</strong></p>
+<p><strong>Low fall rate, Low access:</strong></p>  
 
 ```{r quad df, message=FALSE, warning=FALSE, class.source = "fold-hide"}
 quad_df <- read_csv(here("data_import", "fall_prevention", "processed", "quad_master_20261207.csv"))
