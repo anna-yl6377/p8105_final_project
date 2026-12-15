@@ -1,5 +1,5 @@
 ---
-title: "Beyond the Gym"
+pagetitle: "Beyond the Gym"
 output: 
   html_document:
     toc: false
