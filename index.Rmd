@@ -1,5 +1,5 @@
 ---
-title: ""
+title: "Beyond the Gym"
 output: 
   html_document:
     toc: false
@@ -199,7 +199,7 @@ Click on the highlighted links or story cards above to jump to the topics that i
 ```{=html}
 <div class="video-wrap">
   <iframe
-    src="https://www.youtube.com/embed/T9Mef3DJxn0"
+    src="https://www.youtube-nocookie.com/embed/T9Mef3DJxn0"
     title="YouTube video player"
     frameborder="0"
     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
